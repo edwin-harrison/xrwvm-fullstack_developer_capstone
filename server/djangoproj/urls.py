@@ -28,5 +28,6 @@ urlpatterns = [
     path('register/', TemplateView.as_view(template_name="index.html")),
     path('get_cars', views.get_cars, name='get_cars'),
     path('djangoapp/', include('djangoapp.urls')),
+    path('dealers/', TemplateView.as_view(template_name="index.html")),
     path('', TemplateView.as_view(template_name="Home.html")),
 ] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
