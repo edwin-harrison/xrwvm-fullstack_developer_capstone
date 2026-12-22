@@ -10,10 +10,20 @@ from .models import CarMake, CarModel
 admin.site.register(CarMake)
 admin.site.register(CarModel)
 
-# CarModelInline class
+# Display CarModel records inline within CarMake
+class CarModelInline(admin.TabularInline):
+    model = CarModel
+    extra = 1
 
-# CarModelAdmin class
 
-# CarMakeAdmin class with CarModelInline
+# Customize CarModel administration
+class CarModelAdmin(admin.ModelAdmin):
+    list_display = ('name', 'car_make')
+    list_filter = ('car_make',)
 
-# Register models here
+
+# Customize CarMake administration
+class CarMakeAdmin(admin.ModelAdmin):
+    inlines = [CarModelInline]
+    list_display = ('name', 'description')
+
